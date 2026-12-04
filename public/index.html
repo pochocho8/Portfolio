@@ -368,6 +368,11 @@ pre.grafo { white-space: pre-wrap; overflow-wrap: anywhere; }
 .cert-tags { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .cert-tags li { border: 1px solid var(--borde-fuerte); padding: 2px 8px; font-size: var(--txt-xs); color: var(--acento-suave); }
 .cert-desc { margin: 0 0 6px; font-size: var(--txt-sm); line-height: 1.45; }
+#certificaciones-lista { flex-wrap: wrap; overflow: visible; }
+.ventana.cert-cuadrado .desc { overflow: hidden; padding: 10px 12px; }
+.cert-cuadrado .cert-foto { margin: 0 0 8px; }
+.cert-cuadrado .cert-foto img { width: 72px; height: 72px; max-width: none; }
+.cert-cuadrado .cert-linea { font-size: var(--txt-xs); margin: 0 0 6px; }
 html:not([lang="en"]) .i-en { display: none; }
 html[lang="en"] .i-es { display: none; }
 
@@ -949,8 +954,38 @@ BibliotecadeAlejandria  java        jakarta-ee  maven</pre>
 // Certificaciones (insignias de Credly). Para añadir una, copia un objeto de la lista y rellena sus campos en ambos idiomas.
 // Si un campo no aplica (por ejemplo la fecha), déjalo vacío. La sección se genera sola.
 (function () {
-  // El curso de Python aparece en formación, no aquí.
-  var INSIGNIAS = [];
+  var INSIGNIAS = [
+    {
+      nombre: "Python Essentials 1",
+      emisor: "Cisco Networking Academy",
+      verificada: true,
+      tipo: { es: "Aprendizaje", en: "Learning" },
+      nivel: { es: "Intermedio", en: "Intermediate" },
+      descripcion: {
+        es: "Cisco, junto con OpenEDG Python Institute, certifica que completaste el curso Python Essentials 1 y obtuviste la credencial de nivel estudiante.",
+        en: "Cisco, with OpenEDG Python Institute, certifies that you completed the Python Essentials 1 course and earned the student-level credential."
+      },
+      habilidades: ["Algorithmic Thinking", "Analytical Thinking", "Basic Python Programming", "Best Practices in Programming", "Computer Programming", "Design, Develop, and Debug Scripts", "Entry-level", "Procedural Programming", "Python"],
+      fecha: "",
+      imagen: "img/insignia-python-essentials-1.png",
+      url: "https://www.credly.com/users/sergio-morocho"
+    },
+    {
+      nombre: "Introduction to Amazon S3",
+      emisor: "AWS Training and Certification",
+      verificada: false,
+      tipo: { es: "Curso completado", en: "Completed course" },
+      nivel: { es: "", en: "" },
+      descripcion: {
+        es: "Curso de AWS Skill Builder: introducción a Amazon Simple Storage Service (S3).",
+        en: "AWS Skill Builder course: introduction to Amazon Simple Storage Service (S3)."
+      },
+      habilidades: [],
+      fecha: "",
+      imagen: "",
+      url: "https://skillbuilder.aws/learn/R54NZHEX5K/introduction-to-amazon-simple-storage-service-s3/SKTY8SPYDX"
+    }
+  ];
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -965,23 +1000,21 @@ BibliotecadeAlejandria  java        jakarta-ee  maven</pre>
     lista.innerHTML = '<p class="nota">' + bi("sin certificaciones por ahora.", "no certifications yet.") + "</p>";
   } else lista.innerHTML = INSIGNIAS.map(function (b) {
     var emisor = bi(b.emisor + (b.verificada ? " · [verificada]" : ""), b.emisor + (b.verificada ? " · [verified]" : ""));
-    var meta = bi("tipo: " + b.tipo.es + " · nivel: " + b.nivel.es, "type: " + b.tipo.en + " · level: " + b.nivel.en);
+    var meta = b.nivel.es ? bi("tipo: " + b.tipo.es + " · nivel: " + b.nivel.es, "type: " + b.tipo.en + " · level: " + b.nivel.en)
+      : bi("tipo: " + b.tipo.es, "type: " + b.tipo.en);
     var fecha = b.fecha ? '<p class="cert-linea">' + bi("fecha: " + b.fecha, "date: " + b.fecha) + '</p>' : "";
     var tags = b.habilidades.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
     var foto = b.imagen ? '<figure class="cert-foto"><img src="' + esc(b.imagen) + '" alt="Medalla ' + esc(b.nombre) + '" width="180" height="180" loading="lazy"></figure>' : "";
-    return '<article class="ventana certificacion">' +
+    var fotoCuadrado = b.imagen ? '<figure class="cert-foto"><img src="' + esc(b.imagen) + '" alt="Medalla ' + esc(b.nombre) + '" width="72" height="72" loading="lazy"></figure>' : "";
+    return '<article class="ventana cert-cuadrado">' +
       '<header class="ventana-cab"><span class="titulo">' + esc(b.nombre) + '</span>' +
         '<span class="controles" aria-hidden="true"><i></i><i></i><i></i></span></header>' +
-      '<div class="cert-cuerpo">' + foto +
-        '<div class="desc">' +
-          '<p class="cert-linea">' + emisor + '</p>' +
-          '<p class="cert-linea">' + meta + '</p>' +
-          fecha +
-          '<p class="cert-desc">' + bi(b.descripcion.es, b.descripcion.en) + '</p>' +
-          '<ul class="cert-tags">' + tags + '</ul>' +
-        '</div>' +
+      '<div class="desc">' + fotoCuadrado +
+        '<p class="cert-linea">' + emisor + '</p>' +
+        '<p class="cert-linea">' + meta + '</p>' +
+        fecha +
       '</div>' +
-      '<p class="perm"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + bi("[ver en Credly]", "[view on Credly]") + '</a></p>' +
+      '<p class="perm"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + bi(/credly/.test(b.url) ? "[ver en Credly]" : "[ver curso]", /credly/.test(b.url) ? "[view on Credly]" : "[view course]") + '</a></p>' +
     '</article>';
   }).join("");
 })();
