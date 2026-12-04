@@ -949,23 +949,8 @@ BibliotecadeAlejandria  java        jakarta-ee  maven</pre>
 // Certificaciones (insignias de Credly). Para añadir una, copia un objeto de la lista y rellena sus campos en ambos idiomas.
 // Si un campo no aplica (por ejemplo la fecha), déjalo vacío. La sección se genera sola.
 (function () {
-  var INSIGNIAS = [
-    {
-      nombre: "Python Essentials 1",
-      emisor: "Cisco Networking Academy",
-      verificada: true,
-      tipo: { es: "Aprendizaje", en: "Learning" },
-      nivel: { es: "Intermedio", en: "Intermediate" },
-      descripcion: {
-        es: "Cisco, junto con OpenEDG Python Institute, certifica que completaste el curso Python Essentials 1 y obtuviste la credencial de nivel estudiante.",
-        en: "Cisco, with OpenEDG Python Institute, certifies that you completed the Python Essentials 1 course and earned the student-level credential."
-      },
-      habilidades: ["Algorithmic Thinking", "Analytical Thinking", "Basic Python Programming", "Best Practices in Programming", "Computer Programming", "Design, Develop, and Debug Scripts", "Entry-level", "Procedural Programming", "Python"],
-      fecha: "",
-      imagen: "img/insignia-python-essentials-1.png",
-      url: "https://www.credly.com/users/sergio-morocho"
-    }
-  ];
+  // El curso de Python aparece en formación, no aquí.
+  var INSIGNIAS = [];
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -976,7 +961,9 @@ BibliotecadeAlejandria  java        jakarta-ee  maven</pre>
   }
 
   var lista = document.getElementById("certificaciones-lista");
-  lista.innerHTML = INSIGNIAS.map(function (b) {
+  if (INSIGNIAS.length === 0) {
+    lista.innerHTML = '<p class="nota">' + bi("sin certificaciones por ahora.", "no certifications yet.") + "</p>";
+  } else lista.innerHTML = INSIGNIAS.map(function (b) {
     var emisor = bi(b.emisor + (b.verificada ? " · [verificada]" : ""), b.emisor + (b.verificada ? " · [verified]" : ""));
     var meta = bi("tipo: " + b.tipo.es + " · nivel: " + b.nivel.es, "type: " + b.tipo.en + " · level: " + b.nivel.en);
     var fecha = b.fecha ? '<p class="cert-linea">' + bi("fecha: " + b.fecha, "date: " + b.fecha) + '</p>' : "";
