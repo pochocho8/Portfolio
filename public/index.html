@@ -790,9 +790,10 @@ html[lang="en"] .i-es { display: none; }
     <p class="cmd"><span class="ps">sergio@portfolio:~$</span> ls -l projects/</p>
     <p class="nota" data-en="Personal projects with public code. Each link goes to the repository.">Proyectos personales con código público. Cada enlace lleva al repositorio.</p>
 
-    <pre class="tabla"><span class="cab" data-en="project             language    backend     manager">proyecto            lenguaje    backend     gestor</span>
-collection-tracker  java        jakarta-ee  maven
-dopmax              javascript  node-js     npm</pre>
+    <pre class="tabla"><span class="cab" data-en="project                 language    backend     manager">proyecto                lenguaje    backend     gestor</span>
+collection-tracker      java        jakarta-ee  maven
+dopmax                  javascript  node-js     npm
+BibliotecadeAlejandria  java        jakarta-ee  maven</pre>
 
     <div class="dobles-proyectos">
 
@@ -829,6 +830,22 @@ dopmax              javascript  node-js     npm</pre>
         <p class="salida" data-en="Satire on the evolution of social media that lets you watch up to three videos at the same time.">Sátira a la evolución de las redes sociales que permite ver hasta tres vídeos de manera simultánea.</p>
         <p class="stack">stack: html · css · javascript · node-js</p>
         <a class="enlace" href="https://github.com/pochocho8/DopMax" target="_blank" rel="noopener">github.com/pochocho8/DopMax</a>
+      </article>
+
+      <article class="proyecto">
+        <p class="cmd"><span class="ps">sergio@portfolio:~$</span> tree -L 1 projects/BibliotecadeAlejandria</p>
+        <pre class="arbol"><span class="dir">BibliotecadeAlejandria/</span>
+├── AI_WORKFLOW.md
+├── Dockerfile
+├── README.md
+├── <span class="dir">db/</span>
+├── docker-compose.yml
+├── pom.xml
+└── <span class="dir">src/</span></pre>
+        <h3>BibliotecadeAlejandria</h3>
+        <p class="salida" data-en="Book inventory system: manages a catalog of books, authors and categories with a Jakarta Servlet API, PostgreSQL and Docker Compose deployment.">Sistema de inventario para libros: gestiona un catálogo de libros, autores y categorías con una API Jakarta Servlet, PostgreSQL y despliegue con Docker Compose.</p>
+        <p class="stack">stack: java 21 · jakarta-ee · servlets · postgresql · jdbc · hikaricp · javascript · maven · docker</p>
+        <a class="enlace" href="https://github.com/pochocho8/BibliotecadeAlejandria" target="_blank" rel="noopener">github.com/pochocho8/BibliotecadeAlejandria</a>
       </article>
 
     </div>
