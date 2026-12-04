@@ -359,6 +359,7 @@ pre.grafo { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ventana.certificacion .desc { overflow: visible; padding: 0; }
 .cert-cuerpo { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 24px; align-items: start; padding: 16px 18px 12px; }
 .cert-foto { margin: 0; }
+.cert-cuerpo.sin-foto { grid-template-columns: minmax(0, 1fr); }
 .cert-foto img { display: block; width: 100%; max-width: 180px; height: auto; }
 @media (max-width: 680px) {
   .cert-cuerpo { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -369,10 +370,6 @@ pre.grafo { white-space: pre-wrap; overflow-wrap: anywhere; }
 .cert-tags li { border: 1px solid var(--borde-fuerte); padding: 2px 8px; font-size: var(--txt-xs); color: var(--acento-suave); }
 .cert-desc { margin: 0 0 6px; font-size: var(--txt-sm); line-height: 1.45; }
 #certificaciones-lista { flex-wrap: wrap; overflow: visible; }
-.ventana.cert-cuadrado .desc { overflow: hidden; padding: 10px 12px; }
-.cert-cuadrado .cert-foto { margin: 0 0 8px; }
-.cert-cuadrado .cert-foto img { width: 72px; height: 72px; max-width: none; }
-.cert-cuadrado .cert-linea { font-size: var(--txt-xs); margin: 0 0 6px; }
 html:not([lang="en"]) .i-en { display: none; }
 html[lang="en"] .i-es { display: none; }
 
@@ -1005,14 +1002,17 @@ BibliotecadeAlejandria  java        jakarta-ee  maven</pre>
     var fecha = b.fecha ? '<p class="cert-linea">' + bi("fecha: " + b.fecha, "date: " + b.fecha) + '</p>' : "";
     var tags = b.habilidades.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
     var foto = b.imagen ? '<figure class="cert-foto"><img src="' + esc(b.imagen) + '" alt="Medalla ' + esc(b.nombre) + '" width="180" height="180" loading="lazy"></figure>' : "";
-    var fotoCuadrado = b.imagen ? '<figure class="cert-foto"><img src="' + esc(b.imagen) + '" alt="Medalla ' + esc(b.nombre) + '" width="72" height="72" loading="lazy"></figure>' : "";
-    return '<article class="ventana cert-cuadrado">' +
+    return '<article class="ventana certificacion">' +
       '<header class="ventana-cab"><span class="titulo">' + esc(b.nombre) + '</span>' +
         '<span class="controles" aria-hidden="true"><i></i><i></i><i></i></span></header>' +
-      '<div class="desc">' + fotoCuadrado +
-        '<p class="cert-linea">' + emisor + '</p>' +
-        '<p class="cert-linea">' + meta + '</p>' +
-        fecha +
+      '<div class="cert-cuerpo' + (b.imagen ? '' : ' sin-foto') + '">' + foto +
+        '<div class="desc">' +
+          '<p class="cert-linea">' + emisor + '</p>' +
+          '<p class="cert-linea">' + meta + '</p>' +
+          fecha +
+          '<p class="cert-desc">' + bi(b.descripcion.es, b.descripcion.en) + '</p>' +
+          '<ul class="cert-tags">' + tags + '</ul>' +
+        '</div>' +
       '</div>' +
       '<p class="perm"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + bi(/credly/.test(b.url) ? "[ver en Credly]" : "[ver curso]", /credly/.test(b.url) ? "[view on Credly]" : "[view course]") + '</a></p>' +
     '</article>';
